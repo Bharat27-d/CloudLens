@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+/* ============================================
+   CloudWise - Global Styles & Design System
+   ============================================ */
+
+/* Custom CSS Variables */
+:root {
+  --cw-primary: #6366f1;
+  --cw-primary-hover: #4f46e5;
+  --cw-secondary: #06b6d4;
+  --cw-accent: #8b5cf6;
+  --cw-success: #10b981;
+  --cw-warning: #f59e0b;
+  --cw-danger: #ef4444;
+  --cw-surface: #0f172a;
+  --cw-surface-light: #1e293b;
+  --cw-surface-lighter: #334155;
+  --cw-text: #f1f5f9;
+  --cw-text-muted: #94a3b8;
+  --cw-border: #334155;
+  --cw-gradient-start: #6366f1;
+  --cw-gradient-end: #06b6d4;
+}
+
+/* Base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background-color: var(--cw-surface);
+  color: var(--cw-text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--cw-surface);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--cw-surface-lighter);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--cw-text-muted);
+}
+
+/* Selection highlight */
+::selection {
+  background: rgba(99, 102, 241, 0.3);
+  color: #fff;
+}
+
+/* Focus outline for accessibility */
+:focus-visible {
+  outline: 2px solid var(--cw-primary);
+  outline-offset: 2px;
+}
+
+/* Utility animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(99, 102, 241, 0.15); }
+  50% { box-shadow: 0 0 40px rgba(99, 102, 241, 0.3); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.6s ease-out forwards;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
